@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>The Roast House Digital Menu - Smooth Transition</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&family=Montserrat:wght@400;700;900&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --primary-yellow: #f1ee3c;
+        --bg-dark: #0a0a0a;
+        --card-bg: #1a1a1a;
+        --text-white: #ffffff;
+        --accent-red: #ff4747;
+        --safe-gap: clamp(6px, 1vh, 12px);
+        --container-padding: clamp(8px, 1.5vw, 20px);
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        background-color: var(--bg-dark);
+        color: var(--text-white);
+        font-family: "Montserrat", sans-serif;
+        height: 100vh;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .menu-header {
+        text-align: center;
+        padding: clamp(5px, 1.2vh, 15px) 0;
+        border-bottom: 5px solid var(--primary-yellow);
+        background: #000;
+        flex-shrink: 0;
+      }
+
+      .menu-header h1 {
+        font-family: "Luckiest Guy", cursive;
+        font-size: clamp(2rem, 4.5vw, 5.5rem);
+        color: var(--primary-yellow);
+        text-shadow: 3px 3px 0px var(--accent-red);
+        text-transform: uppercase;
+        line-height: 1;
+      }
+
+      /* Tối ưu Slider Wrapper */
+      .slider-wrapper {
+        flex-grow: 1;
+        position: relative;
+        overflow: hidden;
+        perspective: 1000px; /* Thêm chiều sâu cho chuyển động */
+      }
+
+      .slider-content {
+        display: flex;
+        height: 100%;
+        will-change: transform;
+        /* Ép phần cứng xử lý mượt hơn */
+        transform: translate3d(0, 0, 0);
+        backface-visibility: hidden;
+      }
+
+      .menu-page {
+        min-width: 100%;
+        height: 100%;
+        padding: var(--container-padding);
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: var(--safe-gap);
+        flex-shrink: 0;
+      }
+
+      .grid-8-items {
+        grid-template-rows: repeat(4, 1fr);
+      }
+      .grid-5-items {
+        grid-template-rows: repeat(3, 1fr);
+      }
+
+      .menu-item {
+        display: flex;
+        background: var(--card-bg);
+        border-radius: 12px;
+        overflow: hidden;
+        border: 1.5px solid #333;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+      }
+
+      .image-box {
+        width: 30%;
+        background: #000;
+        border-right: 3px solid var(--primary-yellow);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .item-image {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      .item-info {
+        width: 70%;
+        padding: clamp(5px, 1vh, 15px);
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+
+      .grid-5-items .item-info h2 {
+        font-size: clamp(1.2rem, 2.5vw, 3rem);
+      }
+      .grid-5-items .item-info p {
+        font-size: clamp(0.8rem, 1.2vw, 1.3rem);
+      }
+      .grid-5-items .price-tag {
+        font-size: clamp(1.5rem, 3vw, 3.5rem);
+      }
+
+      .item-info h2 {
+        font-family: "Luckiest Guy", cursive;
+        font-size: clamp(0.9rem, 1.8vw, 2.2rem);
+        color: var(--primary-yellow);
+        text-transform: uppercase;
+        line-height: 1.1;
+      }
+
+      .item-info p {
+        font-size: clamp(0.65rem, 0.9vw, 1rem);
+        color: #bbb;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+      }
+
+      .price-tag {
+        font-weight: 900;
+        font-size: clamp(1rem, 2.2vw, 2.8rem);
+        color: #000;
+        background: var(--primary-yellow);
+        padding: 2px 12px;
+        border-radius: 6px;
+        align-self: flex-start;
+        box-shadow: 2px 2px 0px var(--accent-red);
+        line-height: 1;
+      }
+    </style>
+  </head>
+  <body>
+    <header class="menu-header">
+      <h1>THE ROAST HOUSE MENU</h1>
+    </header>
+
+    <div class="slider-wrapper">
+      <div class="slider-content" id="slider">
+        <div class="menu-page grid-8-items" id="first-page">
+          <div class="menu-item">
+            <div class="image-box">
+              <img src="potato-cake-removebg-preview.png" class="item-image" />
+            </div>
+            <div class="item-info">
+              <div>
+                <h2>POTATO CAKE</h2>
+                <p>Crispy golden sliced potato.</p>
+              </div>
+              <div class="price-tag">$1.25</div>
+            </div>
+          </div>
+          <div class="menu-item">
+            <div class="image-box">
+              <img src="cha-gio-removebg-preview.png" class="item-image" />
+            </div>
+            <div class="item-info">
+              <div>
+                <h2>SPRING ROLL</h2>
+                <p>Crunchy chicken patty.</p>
+              </div>
+              <div class="price-tag">$3.50</div>
+            </div>
+          </div>
+          <div class="menu-item">
+            <div class="image-box">
+              <img
+                src="battered-hot-dog-removebg-preview.png"
+                class="item-image"
+              />
+            </div>
+            <div class="item-info">
+              <div>
+                <h2>BATTERED DOG</h2>
+                <p>Crispy hot dog on a stick.</p>
+              </div>
+              <div class="price-tag">$3.50</div>
+            </div>
+          </div>
+          <div class="menu-item">
+            <div class="image-box">
+              <img src="chiko-roll-removebg-preview.png" class="item-image" />
+            </div>
+            <div class="item-info">
+              <div>
+                <h2>CHIKO ROLL</h2>
+                <p>Classic Aussie snack.</p>
+              </div>
+              <div class="price-tag">$3.50</div>
+            </div>
+          </div>
+          <div class="menu-item">
+            <div class="image-box">
+              <img src="big-dim-sum-removebg-preview.png" class="item-image" />
+            </div>
+            <div class="item-info">
+              <div>
+                <h2>BIG DIM SUM</h2>
+                <p>Large meaty dumpling.</p>
+              </div>
+              <div class="price-tag">$2.50</div>
+            </div>
+          </div>
+          <div class="menu-item">
+            <div class="image-box">
+              <img
+                src="small-dim-sum-removebg-preview.png"
+                class="item-image"
+              />
+            </div>
+            <div class="item-info">
+              <div>
+                <h2>SMALL DIM SUM</h2>
+                <p>Bite-sized dumplings.</p>
+              </div>
+              <div class="price-tag">$1.50</div>
+            </div>
+          </div>
+          <div class="menu-item">
+            <div class="image-box">
+              <img
+                src="pried-noodlee-removebg-preview.png"
+                class="item-image"
+              />
+            </div>
+            <div class="item-info">
+              <div>
+                <h2>FRIED NOODLES</h2>
+                <p>Stir-fried with veggies.</p>
+              </div>
+              <div class="price-tag">$8.00</div>
+            </div>
+          </div>
+          <div class="menu-item">
+            <div class="image-box">
+              <img
+                src="fried-chicken-noodle-removebg-preview.png"
+                class="item-image"
+              />
+            </div>
+            <div class="item-info">
+              <div>
+                <h2>CHICKEN NOODLE</h2>
+                <p>Tender chicken & noodles.</p>
+              </div>
+              <div class="price-tag">$8.00</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="menu-page grid-5-items">
+          <div class="menu-item">
+            <div class="image-box">
+              <img src="banh-ga.png" class="item-image" />
+            </div>
+            <div class="item-info">
+              <div>
+                <h2>Chicken Nuggets</h2>
+                <p>Crispy golden chicken nuggets with sauce</p>
+              </div>
+              <div class="price-tag">$0.80</div>
+            </div>
+          </div>
+          <div class="menu-item">
+            <div class="image-box">
+              <img src="banh-thit.png" class="item-image" />
+            </div>
+            <div class="item-info">
+              <div>
+                <h2>Meat Pie</h2>
+                <p>Classic Four'N Twenty</p>
+              </div>
+              <div class="price-tag">$6.00</div>
+            </div>
+          </div>
+          <div class="menu-item">
+            <div class="image-box">
+              <img src="cuon-ga.png" class="item-image" />
+            </div>
+            <div class="item-info">
+              <div>
+                <h2>Chicken Tender Wrap</h2>
+                <p>Crispy chicken, fresh salad and mayo.</p>
+              </div>
+              <div class="price-tag">$10.00</div>
+            </div>
+          </div>
+          <div class="menu-item">
+            <div class="image-box">
+              <img src="dui-ga.png" class="item-image" />
+            </div>
+            <div class="item-info">
+              <div>
+                <h2>Fried Chicken</h2>
+                <p>Crunchy golden skin with juicy meat.</p>
+              </div>
+              <div class="price-tag">$2.50</div>
+            </div>
+          </div>
+          <div class="menu-item">
+            <div class="image-box">
+              <img src="ga-chien.png" class="item-image" />
+            </div>
+            <div class="item-info">
+              <div>
+                <h2>Chicken Tenders</h2>
+                <p>Crispy golden strips with tender chicken.</p>
+              </div>
+              <div class="price-tag">$3.00</div>
+            </div>
+          </div>
+          <div style="visibility: hidden"></div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const slider = document.getElementById("slider");
+      const firstPage = document.getElementById("first-page");
+      const clone = firstPage.cloneNode(true);
+      slider.appendChild(clone);
+
+      let currentIdx = 0;
+      const totalPages = 2;
+      const slideDuration = 1200;
+
+      function slide() {
+        currentIdx++;
+        // Sử dụng cubic-bezier để chuyển động trông tự nhiên và mượt hơn
+        slider.style.transition =
+          "transform 1.2s cubic-bezier(0.645, 0.045, 0.355, 1)";
+        // Sử dụng translate3d để tăng hiệu năng phần cứng
+        slider.style.transform = `translate3d(-${currentIdx * 100}%, 0, 0)`;
+
+        if (currentIdx === totalPages) {
+          setTimeout(() => {
+            slider.style.transition = "none";
+            currentIdx = 0;
+            slider.style.transform = `translate3d(0, 0, 0)`;
+          }, slideDuration);
+        }
+      }
+      setInterval(slide, 15000);
+    </script>
+  </body>
+</html>
